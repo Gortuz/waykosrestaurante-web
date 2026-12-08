@@ -92,9 +92,10 @@ Fotos descartadas a propósito: Makilema en mesa blanca sobre fondo negro (#7–
 
 **Actualizar la carta:** reemplazar `public/menu.pdf`; si cambian precios o platos de especialidades, actualizar `src/components/Specialties.astro` (precios) y `specialties.item*` en `translations.ts`.
 
+**Avisos de temporada** (menús especiales y fechas importantes): una entrada por temporada en `src/data/avisos.ts` (fechas `desde`/`hasta`, textos ES/EN, menús, PDF en `public/menus/`). Con una temporada activa aparecen la cinta roja sobre la navegación (`SeasonBanner`, se puede cerrar), la sección `#temporada` entre el hero y el Menú (`SeasonMenu`) y el campo "Menú" del formulario de reservas (48 h de anticipación, número exacto de personas si el menú tiene mínimo). Se activa en el build si la fecha cae en el rango y se oculta sola en el navegador al pasar `hasta`. Los textos de los platos se copian tal cual del menú impreso.
+
 ## Pendientes
 
 - Confirmar la dirección exacta (hoy: "Vía principal a La Esperanza, Ibarra, Imbabura", aproximada) y la calificación "★ 4.9" (hoy no se muestra).
 - Textos definitivos del usuario: historia de los 8 años, políticas (niños, descorche, formas de pago), eventos privados.
 - Faltan fotos de personas trabajando en la granja.
-- `.vscode/mcp.json` sin decidir si se versiona.

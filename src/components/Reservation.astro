@@ -1,6 +1,7 @@
 ---
 import { useTranslations, type Lang } from '../i18n/utils';
 import { WHATSAPP_NUMBER, WHATSAPP_URL, PHONE_DISPLAY, OPENING_HOURS } from '../data/site';
+import { temporadaActiva as temporada } from '../data/avisos';
 
 interface Props {
   lang: Lang;
@@ -21,7 +22,18 @@ const messageLabels = {
   guests: t('booking.msgGuests'),
   email: t('booking.msgEmail'),
   outro: t('booking.msgOutro'),
+  menu: t('booking.msgMenu'),
 };
+
+// Menú de temporada (avisos.ts): opciones del formulario y reglas (48 h, mínimo de personas)
+const nombreMenu = temporada?.nombreMenu[lang] ?? '';
+const menusTemporada = temporada
+  ? temporada.menus.map((m) => ({
+      value: `${nombreMenu} #${m.n}`,
+      label: `${nombreMenu} #${m.n} · $${m.precio}`,
+      minimo: m.minimoPersonas ?? 0,
+    }))
+  : [];
 
 const fieldClass = 'w-full h-13 px-4 border border-rule bg-surface text-ink placeholder:text-ink-muted/80 text-base focus:border-ink transition-colors';
 const labelClass = 'block text-sm font-medium text-ink mb-1.5';
@@ -47,8 +59,27 @@ const labelClass = 'block text-sm font-medium text-ink mb-1.5';
       data-whatsapp={WHATSAPP_NUMBER}
       data-open-days={JSON.stringify(OPENING_HOURS.dayNumbers)}
       data-labels={JSON.stringify(messageLabels)}
+      data-hasta={temporada?.hasta}
       class="lg:col-span-8 bg-surface border border-rule p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-6 gap-x-6 gap-y-6"
     >
+      {temporada && (
+        <div class="sm:col-span-6" data-temporada>
+          <label for="booking-menu" class={labelClass}>{t('booking.menu')}</label>
+          <div class="relative">
+            <select id="booking-menu" name="menu" aria-describedby="booking-menu-hint" class={`${fieldClass} pr-10 cursor-pointer`}>
+              <option value="">{t('booking.menuRegular')}</option>
+              {menusTemporada.map((m) => (
+                <option value={m.value} data-minimo={m.minimo}>{m.label}</option>
+              ))}
+            </select>
+            <svg class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="square" d="M6 9l6 6 6-6" />
+            </svg>
+          </div>
+          <p id="booking-menu-hint" class="hidden mt-2 text-sm font-medium text-accent-text" role="status">{t('booking.menuHint')}</p>
+        </div>
+      )}
+
       <div class="sm:col-span-3">
         <label for="booking-name" class={labelClass}>{t('booking.name')}</label>
         <input type="text" id="booking-name" name="name" required autocomplete="name" placeholder={t('booking.namePlaceholder')} class={fieldClass} />
@@ -85,8 +116,10 @@ const labelClass = 'block text-sm font-medium text-ink mb-1.5';
       </div>
 
       <div class="sm:col-span-2">
-        <label for="booking-guests" class={labelClass}>{t('booking.guests')}</label>
-        <div class="relative">
+        <label for="booking-guests" class={labelClass} data-guests-label>{t('booking.guests')}</label>
+        <!-- Menús para grupos: número exacto, desde el mínimo -->
+        <input type="number" id="booking-guests-group" name="guestsGroup" min="10" max="200" value="10" inputmode="numeric" hidden class={fieldClass} aria-label={t('booking.groupGuests')} />
+        <div class="relative" data-guests-select>
           <select id="booking-guests" name="guests" required class={`${fieldClass} pr-10 cursor-pointer`}>
             {guestKeys.map((key) => (
               <option value={t(key)} selected={key === 'booking.guest4'}>{t(key)}</option>
@@ -147,6 +180,49 @@ const labelClass = 'block text-sm font-medium text-ink mb-1.5';
       updateHint();
     }
 
+    // Menú de temporada: pedido con 48 h, fecha hasta el fin de la temporada,
+    // y número exacto de personas en los menús con mínimo
+    const menuSelect = document.getElementById('booking-menu');
+    if (menuSelect && dateInput) {
+      const menuHint = document.getElementById('booking-menu-hint');
+      const guestsWrap = form.querySelector('[data-guests-select]');
+      const guestsGroup = document.getElementById('booking-guests-group');
+      const baseMin = dateInput.min;
+      const updateMenu = () => {
+        const option = menuSelect.selectedOptions[0];
+        const special = !!menuSelect.value;
+        const minimo = Number(option?.dataset.minimo || 0);
+        menuHint.classList.toggle('hidden', !special);
+        guestsWrap.hidden = minimo > 0;
+        guestsGroup.hidden = minimo === 0;
+        if (minimo > 0) {
+          guestsGroup.min = String(minimo);
+          if (Number(guestsGroup.value) < minimo) guestsGroup.value = String(minimo);
+        }
+        if (special) {
+          const earliest = new Date();
+          earliest.setDate(earliest.getDate() + 2);
+          dateInput.min = toInputValue(earliest);
+          if (form.dataset.hasta) dateInput.max = form.dataset.hasta;
+          if (dateInput.value < dateInput.min) {
+            while (!openDays.includes(earliest.getDay())) earliest.setDate(earliest.getDate() + 1);
+            dateInput.value = toInputValue(earliest);
+            dateInput.dispatchEvent(new Event('change'));
+          }
+        } else {
+          dateInput.min = baseMin;
+          dateInput.removeAttribute('max');
+        }
+      };
+      menuSelect.addEventListener('change', updateMenu);
+      updateMenu();
+
+      // "Reservar menú navideño": lleva al formulario con el campo de menú enfocado
+      document.querySelectorAll('[data-elegir-temporada]').forEach((link) => {
+        link.addEventListener('click', () => setTimeout(() => menuSelect.focus({ preventScroll: true }), 500));
+      });
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('booking-name').value;
@@ -154,9 +230,14 @@ const labelClass = 'block text-sm font-medium text-ink mb-1.5';
       const email = document.getElementById('booking-email').value;
       const date = document.getElementById('booking-date').value;
       const time = document.getElementById('booking-time').value;
-      const guests = document.getElementById('booking-guests').value;
+      const menu = menuSelect ? menuSelect.value : '';
+      const guestsGroup = document.getElementById('booking-guests-group');
+      const guests = guestsGroup && !guestsGroup.hidden
+        ? guestsGroup.value
+        : document.getElementById('booking-guests').value;
 
       let message = `${labels.intro}\n\n` +
+        (menu ? `• ${labels.menu}: ${menu}\n` : '') +
         `• ${labels.name}: ${name}\n` +
         `• ${labels.phone}: ${phone}\n` +
         `• ${labels.date}: ${date}\n` +

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { routes, type Lang, type PageKey } from '../i18n/utils';
 import { SITE_URL, SITE_NAME, PHONE, GEO, OPENING_HOURS, MENU_PDF_PATH, INSTAGRAM_URL, FACEBOOK_URL } from '../data/site';
+import { temporadaActiva } from '../data/avisos';
 
 interface Props {
   title?: string;
@@ -153,6 +154,27 @@ const restaurantSchema = {
         document.documentElement.classList.toggle('dark', dark);
       })();
     </script>
+
+    <!--
+      Aviso de temporada antes de pintar: se oculta pasada la fecha "hasta"
+      (hora del dispositivo) o si el visitante cerró la cinta.
+    -->
+    {temporadaActiva && (
+      <script is:inline define:vars={{ id: temporadaActiva.id, hasta: temporadaActiva.hasta }}>
+        (function () {
+          const d = new Date();
+          const hoy = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const root = document.documentElement;
+          if (hoy > hasta) {
+            root.classList.add('temporada-vencida');
+            return;
+          }
+          let cerrada = false;
+          try { cerrada = localStorage.getItem('waykos-cinta') === id; } catch (e) {}
+          if (!cerrada) root.classList.add('con-cinta');
+        })();
+      </script>
+    )}
   </head>
   <body class="selection:bg-poncho selection:text-white">
     <slot />

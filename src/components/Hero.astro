@@ -37,7 +37,7 @@ const pictures = await Promise.all(
 ---
 
 <!-- Foto y franja comparten la primera pantalla: la franja siempre queda visible -->
-<section id="hero" class="relative flex flex-col h-[calc(100svh-4.5rem)] min-h-[34rem] max-h-[60rem]">
+<section id="hero" class="relative flex flex-col h-[calc(100svh-4.5rem-var(--cinta-h))] min-h-[34rem] max-h-[60rem]">
   <div class="relative flex-1 min-h-0 overflow-hidden bg-carbon" data-hero-slides>
     {pictures.map((p, i) => (
       <picture

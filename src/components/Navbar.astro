@@ -2,6 +2,7 @@
 import WaykosLogo from './WaykosLogo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import LanguagePicker from './LanguagePicker.astro';
+import SeasonBanner from './SeasonBanner.astro';
 import { useTranslations, routes, type Lang, type PageKey } from '../i18n/utils';
 
 interface Props {
@@ -23,6 +24,8 @@ const links = [
 ];
 const farmLink = { href: routes.farm[lang], label: t('nav.farm'), current: page === 'farm' };
 ---
+
+<SeasonBanner lang={lang} />
 
 <header class="sticky top-0 z-40 w-full bg-surface/95 backdrop-blur-sm border-b border-rule">
   <div class="max-w-7xl mx-auto px-4 sm:px-8 h-18 flex items-center justify-between gap-4">

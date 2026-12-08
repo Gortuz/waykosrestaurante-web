@@ -1,0 +1,56 @@
+---
+// Cinta de aviso de temporada, sobre la navegación. Datos en src/data/avisos.ts.
+import { temporadaActiva as temporada } from '../data/avisos';
+import { routes, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const closeLabel = lang === 'en' ? 'Close notice' : 'Cerrar aviso';
+// El texto corto (antes del primer punto) se usa en móvil para que quepa en una línea
+const [corto] = temporada ? temporada.cinta[lang].split('. ') : [''];
+---
+
+{temporada && (
+  <div
+    class="cinta-temporada relative h-(--cinta-h) bg-poncho text-white text-[0.95rem]"
+    data-temporada
+    data-cinta-id={temporada.id}
+  >
+    <div class="h-full max-w-7xl mx-auto pl-4 pr-12 sm:px-12 flex items-center justify-center gap-4 whitespace-nowrap overflow-hidden">
+      <p class="truncate">
+        <span class="sm:hidden">{corto}.</span>
+        <span class="hidden sm:inline">{temporada.cinta[lang]}</span>
+      </p>
+      <a
+        href={`${routes.home[lang]}#temporada`}
+        class="shrink-0 font-bold underline decoration-white/60 underline-offset-4 hover:decoration-white"
+      >
+        {temporada.cintaEnlace[lang]}
+      </a>
+    </div>
+    <button
+      type="button"
+      class="cinta-cerrar absolute right-1 sm:right-4 top-0 h-full w-10 inline-flex items-center justify-center text-white/85 hover:text-white cursor-pointer"
+      aria-label={closeLabel}
+    >
+      <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 3l10 10M13 3L3 13" />
+      </svg>
+    </button>
+  </div>
+)}
+
+<script is:inline>
+  (function () {
+    const cinta = document.querySelector('.cinta-temporada');
+    const boton = cinta && cinta.querySelector('.cinta-cerrar');
+    if (!boton) return;
+    boton.addEventListener('click', () => {
+      try { localStorage.setItem('waykos-cinta', cinta.dataset.cintaId); } catch (e) {}
+      document.documentElement.classList.remove('con-cinta');
+    });
+  })();
+</script>

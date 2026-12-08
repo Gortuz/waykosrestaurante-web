@@ -1,0 +1,96 @@
+---
+// Menú especial de temporada en la portada (entre el hero y las especialidades).
+// Datos en src/data/avisos.ts. Formato de la carta: nombre y precio sobre la línea roja.
+import { temporadaActiva as temporada } from '../data/avisos';
+import type { Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
+const txt = {
+  minimoN: (n: number) => (lang === 'en' ? `Minimum ${n} people` : `Mínimo ${n} personas`),
+  principal: lang === 'en' ? 'Main course' : 'Principal',
+  incluye: lang === 'en' ? 'Included in every menu' : 'Incluido en todos los menús',
+  reservar: lang === 'en' ? 'Book the Christmas menu' : 'Reservar menú navideño',
+  pdf: lang === 'en' ? 'Download the Christmas menu (PDF)' : 'Descargar el menú navideño (PDF)',
+  menu: lang === 'en' ? 'Menu' : 'Menú',
+};
+---
+
+{temporada && (
+  <section id="temporada" data-temporada class="scroll-mt-18 bg-surface-alt py-20 sm:py-28 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-5 items-end">
+        <h2 class="lg:col-span-7 font-serif font-bold text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] text-ink">
+          {temporada.titulo[lang]}
+        </h2>
+        <p class="lg:col-span-5 text-lg text-ink-muted max-w-[44ch]">{temporada.subtitulo[lang]}</p>
+      </div>
+
+      <div class="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-12">
+        <!-- Plato principal de cada menú -->
+        <ul class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10">
+          {temporada.menus.map((m) => (
+            <li>
+              <div class="flex items-baseline justify-between gap-4 pb-2 border-b-2 border-rule-accent">
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold leading-tight text-ink">{txt.menu} #{m.n}</h3>
+                <span class="font-serif text-xl sm:text-2xl font-semibold text-accent-text whitespace-nowrap tabular-nums">
+                  ${m.precio}
+                </span>
+              </div>
+              <p class="mt-1 text-sm font-medium text-ink-muted">{txt.principal}</p>
+              <p class="mt-1 text-ink leading-relaxed">{m.principal[lang]}</p>
+              {m.minimoPersonas && (
+                <p class="mt-2 text-sm font-bold text-accent-text">{txt.minimoN(m.minimoPersonas)}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <!-- Lo que es igual en todos los menús -->
+        <div class="lg:col-span-5 lg:border-l lg:border-rule lg:pl-12">
+          <p class="font-serif text-xl font-semibold text-ink">{txt.incluye}</p>
+          <dl class="mt-6 grid gap-6">
+            {temporada.comunes.map((c) => (
+              <div>
+                <dt class="font-serif text-lg font-semibold text-ink">
+                  {c.titulo[lang]}
+                  {c.nota && <span class="font-sans text-sm font-normal text-ink-muted"> ({c.nota[lang].toLowerCase()})</span>}
+                </dt>
+                <dd class="mt-1">
+                  <ul class="text-ink-muted leading-relaxed">
+                    {c.items.map((item) => <li>{item[lang]}</li>)}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <ul class="mt-8 pt-6 border-t border-rule grid gap-2 text-ink-muted leading-relaxed">
+            {temporada.condiciones.map((c) => <li>{c[lang]}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a
+          href={`${prefix}#reservas`}
+          data-elegir-temporada
+          class="inline-flex items-center h-13 px-7 bg-accent hover:bg-accent-hover text-white font-bold transition-colors"
+        >
+          {txt.reservar}
+        </a>
+        <a
+          href={temporada.pdf}
+          target="_blank"
+          rel="noopener"
+          class="font-medium text-ink underline decoration-rule-accent decoration-2 underline-offset-[6px] hover:text-accent-text"
+        >
+          {txt.pdf}
+        </a>
+      </div>
+    </div>
+  </section>
+)}

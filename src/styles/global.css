@@ -193,3 +193,15 @@ html.dark input[type="date"]::-webkit-calendar-picker-indicator,
 html.dark input[type="time"]::-webkit-calendar-picker-indicator {
   filter: invert(1);
 }
+
+/* Avisos de temporada (src/data/avisos.ts). Las clases las pone el script de Layout. */
+:root {
+  --cinta-h: 0px;
+}
+html.con-cinta {
+  --cinta-h: 2.5rem;
+}
+html:not(.con-cinta) .cinta-temporada,
+html.temporada-vencida [data-temporada] {
+  display: none !important;
+}
