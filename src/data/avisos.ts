@@ -26,6 +26,8 @@ export interface Temporada {
   cinta: Texto;
   cintaEnlace: Texto;
   pdf: string;
+  // Adornos de la sección y la cinta (dibujos en public/temporada/). Sin valor: sin adornos.
+  decoracion?: 'navidad';
   // Menú corto para el formulario y el mensaje de WhatsApp ("Menú navideño #2")
   nombreMenu: Texto;
   menus: MenuEspecial[];
@@ -44,6 +46,7 @@ export const TEMPORADAS: Temporada[] = [
     cinta: { es: 'Menú navideño 2026. Reservas abiertas.', en: 'Christmas menu 2026. Bookings are open.' },
     cintaEnlace: { es: 'Ver los menús', en: 'See the menus' },
     pdf: '/menus/navidad-2026.pdf',
+    decoracion: 'navidad',
     nombreMenu: { es: 'Menú navideño', en: 'Christmas menu' },
     menus: [
       {

@@ -21,8 +21,22 @@ const txt = {
 ---
 
 {temporada && (
-  <section id="temporada" data-temporada class="scroll-mt-18 bg-surface-alt py-20 sm:py-28 short:py-16 px-4 sm:px-8">
-    <div class="max-w-7xl mx-auto">
+  <section
+    id="temporada"
+    data-temporada
+    class:list={[
+      'relative overflow-hidden scroll-mt-18 bg-surface-alt pb-20 sm:pb-28 short:pb-16 px-4 sm:px-8',
+      temporada.decoracion ? 'pt-36 sm:pt-44 short:pt-40' : 'pt-20 sm:pt-28 short:pt-16',
+    ]}
+  >
+    <!-- Adornos colgantes arriba y nieve abajo a la derecha, como en el menú impreso -->
+    {temporada.decoracion === 'navidad' && (
+      <Fragment>
+        <div class="adornos-navidad absolute inset-x-0 top-0 h-28 sm:h-[150px]" aria-hidden="true"></div>
+        <div class="nieve-navidad absolute right-0 bottom-0 w-full sm:w-2/3 h-[28rem]" aria-hidden="true"></div>
+      </Fragment>
+    )}
+    <div class="relative max-w-7xl mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-5 items-end">
         <h2 class="lg:col-span-7 font-serif font-bold text-[clamp(2.25rem,5vw,4rem)] short:text-[clamp(2.25rem,7.5svh,3.25rem)] leading-[1.02] text-ink">
           {temporada.titulo[lang]}

@@ -209,3 +209,33 @@ html.temporada-vencida [data-temporada] {
 /* Laptops: pantallas anchas pero bajas (1366×768, 1440×900, 1280×800…).
    Reduce títulos, márgenes y alto de fotos para que cada sección se lea sin tanto scroll. */
 @custom-variant short (@media (min-width: 1024px) and (max-height: 860px));
+
+/* Adornos navideños (SeasonMenu): dibujos de línea usados como máscara,
+   para que tomen el color del tema (rojo en claro, rojo suave en oscuro). */
+.adornos-navidad,
+.nieve-navidad {
+  background-color: var(--rule-accent);
+  pointer-events: none;
+}
+.adornos-navidad {
+  opacity: 0.55;
+  mask: url('/temporada/adornos-navidad.svg') repeat-x top center / 420px 112px;
+}
+.nieve-navidad {
+  opacity: 0.22;
+  mask:
+    url('/temporada/nieve-navidad.svg') repeat bottom right / 480px 360px,
+    linear-gradient(to top left, #000 30%, transparent 85%);
+  mask-composite: intersect;
+}
+@media (min-width: 640px) {
+  .adornos-navidad {
+    mask-size: 560px 150px;
+  }
+}
+html.dark .adornos-navidad {
+  opacity: 0.45;
+}
+html.dark .nieve-navidad {
+  opacity: 0.26;
+}
