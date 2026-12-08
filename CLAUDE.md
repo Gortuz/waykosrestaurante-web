@@ -56,6 +56,7 @@ Antes de dar un cambio por terminado: `pnpm check` y `pnpm build` sin errores, y
 - **Hero:** 3 fotos (escritorio: techo con arcoíris, cordero, potrero con arcoíris; móvil: arcoíris vertical, bolones, casa de madera). Sin animales bajo el lema ni fotos con cucharas o personas sosteniendo platos (decisión del usuario): las fotos con personas van en Equipo. Se alternan con fundido cada 7 s (horizontal en escritorio, vertical en móvil, vía `<picture>`), con botón de pausa; con "reducir movimiento" se queda fija. Foto y franja comparten la primera pantalla (`100svh`).
 - **Títulos de pestaña:** "Wayko's Restaurante | La Esperanza, Ibarra" y "Granja Wayko's | La Esperanza, Ibarra" (sin "Rural"; la ubicación se mantiene por SEO local).
 - **Tema claro/oscuro automático** (script en `Layout.astro`): elección manual del visitante (12 h) > modo oscuro del sistema > horario (oscuro de 18:30 a 6:00, hora del dispositivo).
+- **Laptops** (anchas pero bajas: 1366×768, 1440×900): variante `short:` (`min-width: 1024px` y `max-height: 860px`, en `global.css`). Las secciones nuevas llevan `short:py-16`, títulos `short:text-[clamp(2.25rem,7.5svh,3.25rem)]` y fotos más bajas (`short:aspect-*` o `short:max-h-[62svh]`). Revisar a 1366×657 (área visible real).
 - Navegación de escritorio desde `lg`; debajo, menú hamburguesa. Orden: primero las secciones de la portada (anclas: Menú, Reservas, Equipo, Cómo llegar) y al final, separada por una línea, "La granja" (otra página). No mezclar enlaces que salen de la página entre los que hacen scroll.
 
 ## Fotos
