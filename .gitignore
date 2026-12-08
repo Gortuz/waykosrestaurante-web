@@ -28,3 +28,5 @@ pnpm-debug.log*
 
 # diseño
 waykos-design/
+# configuración local del editor
+.vscode/mcp.json
