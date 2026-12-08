@@ -62,20 +62,20 @@ const captionClass = 'absolute inset-x-0 bottom-0 bg-carbon/85 text-[#eee7df] te
         </span>
       </div>
       <span class="hidden lg:block self-stretch w-px bg-rule" aria-hidden="true"></span>
-      <h1 class="font-serif font-bold text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[0.98] text-ink">
+      <h1 class="font-serif font-bold text-[clamp(2.75rem,5.5vw,4.75rem)] short:text-[clamp(2.5rem,8svh,3.75rem)] leading-[0.98] text-ink">
         {t('farm.title')}
       </h1>
     </div>
 
     <!-- Fotos de la granja -->
-    <figure class:list={[figureClass, 'mt-12 sm:mt-16']} tabindex="0">
+    <figure class:list={[figureClass, 'mt-12 sm:mt-16 short:mt-10']} tabindex="0">
       <Image
         src={potrero}
         alt={en ? 'Pasture with eucalyptus trees and mountains in La Esperanza, Ibarra' : 'Potrero con eucaliptos y montañas en La Esperanza, Ibarra'}
         widths={[1024, 1600, 2400, 3200]}
         quality={85}
         sizes="(min-width: 1280px) 1216px, 100vw"
-        class="w-full aspect-4/3 sm:aspect-21/9 object-cover"
+        class="w-full aspect-4/3 sm:aspect-21/9 short:max-h-[62svh] object-cover"
         loading="eager"
       />
       <figcaption class={captionClass}>{t('farm.captionPasture')}</figcaption>
@@ -89,7 +89,7 @@ const captionClass = 'absolute inset-x-0 bottom-0 bg-carbon/85 text-[#eee7df] te
             widths={[600, 900, 1290, 1600]}
             quality={85}
             sizes="(min-width: 1024px) 33vw, 50vw"
-            class="w-full aspect-3/4 object-cover"
+            class="w-full aspect-3/4 short:aspect-4/5 object-cover"
             loading="lazy"
           />
           <figcaption class={captionClass}>{photo.caption}</figcaption>
@@ -127,9 +127,9 @@ const captionClass = 'absolute inset-x-0 bottom-0 bg-carbon/85 text-[#eee7df] te
 <!-- Cierre: cómo llegar -->
 <section class="bg-poncho text-white">
   <div class="faja-trim" aria-hidden="true"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-20 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-20 short:py-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
     <div>
-      <h2 class="font-serif font-bold text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.04]">{t('farm.ctaTitle')}</h2>
+      <h2 class="font-serif font-bold text-[clamp(2rem,4.5vw,3.5rem)] short:text-[clamp(2rem,6.5svh,3rem)] leading-[1.04]">{t('farm.ctaTitle')}</h2>
       <p class="mt-4 text-lg text-white/85">{t('farm.ctaText')}</p>
     </div>
     <div class="flex flex-wrap items-center gap-x-8 gap-y-4">

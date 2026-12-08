@@ -205,3 +205,7 @@ html:not(.con-cinta) .cinta-temporada,
 html.temporada-vencida [data-temporada] {
   display: none !important;
 }
+
+/* Laptops: pantallas anchas pero bajas (1366×768, 1440×900, 1280×800…).
+   Reduce títulos, márgenes y alto de fotos para que cada sección se lea sin tanto scroll. */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 860px));

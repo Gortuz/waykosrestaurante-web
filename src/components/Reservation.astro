@@ -39,10 +39,10 @@ const fieldClass = 'w-full h-13 px-4 border border-rule bg-surface text-ink plac
 const labelClass = 'block text-sm font-medium text-ink mb-1.5';
 ---
 
-<section id="reservas" class="scroll-mt-18 bg-surface-alt py-20 sm:py-28 px-4 sm:px-8">
+<section id="reservas" class="scroll-mt-18 bg-surface-alt py-20 sm:py-28 short:py-16 px-4 sm:px-8">
   <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10">
     <div class="lg:col-span-4">
-      <h2 class="font-serif font-bold text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] text-ink">
+      <h2 class="font-serif font-bold text-[clamp(2.25rem,5vw,4rem)] short:text-[clamp(2.25rem,7.5svh,3.25rem)] leading-[1.02] text-ink">
         {t('booking.title')}
       </h2>
       <p class="mt-5 text-lg text-ink-muted max-w-[40ch]">
@@ -60,7 +60,7 @@ const labelClass = 'block text-sm font-medium text-ink mb-1.5';
       data-open-days={JSON.stringify(OPENING_HOURS.dayNumbers)}
       data-labels={JSON.stringify(messageLabels)}
       data-hasta={temporada?.hasta}
-      class="lg:col-span-8 bg-surface border border-rule p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-6 gap-x-6 gap-y-6"
+      class="lg:col-span-8 bg-surface border border-rule p-6 sm:p-10 short:p-8 grid grid-cols-1 sm:grid-cols-6 gap-x-6 gap-y-6 short:gap-y-4"
     >
       {temporada && (
         <div class="sm:col-span-6" data-temporada>

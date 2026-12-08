@@ -21,9 +21,9 @@ const photos = [
 ---
 
 <!-- Adelanto de la granja en la portada; la página completa vive en /granja -->
-<section id="granja" class="scroll-mt-18 bg-carbon text-[#eee7df] px-4 sm:px-8 py-20 sm:py-28">
+<section id="granja" class="scroll-mt-18 bg-carbon text-[#eee7df] px-4 sm:px-8 py-20 sm:py-28 short:py-16">
   <div class="max-w-7xl mx-auto">
-    <h2 class="font-serif font-bold text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] max-w-[14ch]">
+    <h2 class="font-serif font-bold text-[clamp(2.25rem,5vw,4rem)] short:text-[clamp(2.25rem,7.5svh,3.25rem)] leading-[1.02] max-w-[14ch]">
       {t('farm.title')}
     </h2>
 
@@ -35,7 +35,7 @@ const photos = [
           widths={[400, 700, 1000, 1400]}
           quality={85}
           sizes="33vw"
-          class="w-full aspect-3/4 object-cover"
+          class="w-full aspect-3/4 short:aspect-4/5 object-cover"
           loading="lazy"
         />
       ))}
